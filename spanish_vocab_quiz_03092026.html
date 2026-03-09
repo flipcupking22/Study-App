@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Español 1 — Unidad 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   THEMES
+═══════════════════════════════════════ */
+:root {
+  --bg:        #0F1923;
+  --surface-1: #162130;
+  --surface-2: #1D2D40;
+  --surface-3: #243548;
+  --accent:    #FF9F43;
+  --accent-fg: #0F1923;
+  --accent2:   #54A0FF;
+  --text-1:    #F0F4FA;
+  --text-2:    #8FA3BC;
+  --text-3:    #4E6A85;
+  --correct:   #03EF62;
+  --wrong:     #FF5A5A;
+  --border:    rgba(255,255,255,0.07);
+  --glow:      rgba(255,159,67,0.07);
+  --q-bg:      #1A1200;
+}
+[data-theme="green"] {
+  --bg:        #0F1923;
+  --surface-1: #162130;
+  --surface-2: #1D2D40;
+  --surface-3: #243548;
+  --accent:    #03EF62;
+  --accent-fg: #0A1520;
+  --accent2:   #00BFFF;
+  --text-1:    #F0F4FA;
+  --text-2:    #8FA3BC;
+  --text-3:    #4E6A85;
+  --border:    rgba(255,255,255,0.07);
+  --glow:      rgba(3,239,98,0.07);
+  --q-bg:      #0B1E35;
+}
+[data-theme="purple"] {
+  --bg:        #0F0E1A;
+  --surface-1: #1A1830;
+  --surface-2: #232140;
+  --surface-3: #2C2A52;
+  --accent:    #A78BFA;
+  --accent-fg: #0F0E1A;
+  --accent2:   #F472B6;
+  --text-1:    #F0EEFF;
+  --text-2:    #8B80C0;
+  --text-3:    #4A4480;
+  --border:    rgba(167,139,250,0.1);
+  --glow:      rgba(167,139,250,0.07);
+  --q-bg:      #160F2E;
+}
+[data-theme="rose"] {
+  --bg:        #1A0F12;
+  --surface-1: #2A1620;
+  --surface-2: #361D28;
+  --surface-3: #422535;
+  --accent:    #FB7185;
+  --accent-fg: #1A0F12;
+  --accent2:   #FCD34D;
+  --text-1:    #FFF1F3;
+  --text-2:    #B08090;
+  --text-3:    #6A4055;
+  --border:    rgba(251,113,133,0.1);
+  --glow:      rgba(251,113,133,0.07);
+  --q-bg:      #200810;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body {
+  background: var(--bg);
+  color: var(--text-1);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center;
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  transition: background 0.25s, color 0.25s;
+  background-image:
+    radial-gradient(ellipse at 5% 5%, var(--glow) 0%, transparent 45%),
+    radial-gradient(ellipse at 95% 95%, var(--glow) 0%, transparent 45%);
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  width: 100%; max-width: 680px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 16px 0;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-flag { font-size: 1.5rem; line-height: 1; }
+.topbar-text h1 { font-size: 1.05rem; font-weight: 800; color: var(--text-1); letter-spacing: -0.4px; }
+.topbar-text p { font-size: 0.65rem; color: var(--text-3); font-family: 'Space Mono', monospace; margin-top: 2px; }
+.theme-toggle {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.1rem; flex-shrink: 0; transition: background 0.12s;
+}
+.theme-toggle:active { background: var(--surface-3); }
+
+/* ── THEME PANEL ── */
+.theme-panel {
+  width: 100%; max-width: 680px;
+  display: none; align-items: center; gap: 12px;
+  padding: 10px 16px;
+  background: var(--surface-1);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  margin-top: 10px;
+}
+.theme-panel.open { display: flex; }
+.theme-panel-label { font-size: 0.65rem; color: var(--text-3); font-family: 'Space Mono', monospace; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.swatches { display: flex; gap: 8px; }
+.swatch { width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid transparent; cursor: pointer; transition: transform 0.15s, border-color 0.15s; }
+.swatch:hover { transform: scale(1.12); }
+.swatch.active { border-color: var(--text-1); }
+.swatch[data-t="orange"] { background: radial-gradient(circle at 40% 40%, #FF9F43 0%, #1A0800 70%); }
+.swatch[data-t="green"]  { background: radial-gradient(circle at 40% 40%, #03EF62 0%, #0F1923 70%); }
+.swatch[data-t="purple"] { background: radial-gradient(circle at 40% 40%, #A78BFA 0%, #0F0E1A 70%); }
+.swatch[data-t="rose"]   { background: radial-gradient(circle at 40% 40%, #FB7185 0%, #1A0F12 70%); }
+
+/* ── FILTER STRIP ── */
+.filter-wrap {
+  width: 100%; max-width: 680px;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; padding: 12px 16px 6px;
+}
+.filter-wrap::-webkit-scrollbar { display: none; }
+.filter-strip { display: flex; gap: 8px; width: max-content; }
+.filter-btn {
+  padding: 8px 14px; border: 1.5px solid var(--border); border-radius: 99px;
+  background: transparent; color: var(--text-2);
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.77rem;
+  cursor: pointer; transition: all 0.14s; white-space: nowrap; min-height: 36px;
+}
+.filter-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 700; }
+.count-badge {
+  display: inline-block; background: rgba(255,255,255,0.1); color: var(--text-3);
+  font-size: 0.63rem; padding: 1px 6px; border-radius: 99px; margin-left: 4px; font-family: 'Space Mono', monospace;
+}
+.filter-btn.active .count-badge { background: rgba(0,0,0,0.18); color: var(--accent-fg); }
+
+/* ── CONTENT ── */
+.content { width: 100%; max-width: 680px; padding: 8px 16px 0; flex: 1; }
+
+/* ══════════════════
+   FLASHCARD MODE
+══════════════════ */
+#flashcard-mode { display: flex; flex-direction: column; align-items: center; }
+.progress-row { width: 100%; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.progress-counter { font-family: 'Space Mono', monospace; font-size: 0.73rem; color: var(--text-3); white-space: nowrap; }
+.progress-counter strong { color: var(--accent); }
+.progress-track { flex: 1; height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+.progress-pct { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--text-3); white-space: nowrap; }
+
+.flashcard { width: 100%; cursor: pointer; margin-bottom: 14px; perspective: 1400px; min-height: 230px; }
+.flashcard-inner { width: 100%; min-height: 230px; position: relative; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.4,0,0.2,1); }
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.card-face {
+  position: absolute; inset: 0; min-height: 230px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 20px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 24px 22px; text-align: center;
+}
+.card-front {
+  background: var(--surface-1); border: 1.5px solid var(--border);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.25), 0 8px 32px rgba(0,0,0,0.2);
+}
+.card-back {
+  background: var(--q-bg); border: 1.5px solid rgba(255,159,67,0.18);
+  transform: rotateY(180deg); box-shadow: 0 8px 32px rgba(0,0,0,0.35);
+}
+.card-eyebrow { font-size: 0.6rem; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-3); font-family: 'Space Mono', monospace; margin-bottom: 10px; }
+.card-badge { font-size: 0.62rem; padding: 3px 10px; border-radius: 99px; margin-bottom: 12px; font-family: 'Space Mono', monospace; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+.badge-shopping  { background: rgba(255,159,67,0.13); color: var(--accent);  border: 1px solid rgba(255,159,67,0.25); }
+.badge-clothing  { background: rgba(84,160,255,0.13); color: var(--accent2); border: 1px solid rgba(84,160,255,0.25); }
+.badge-color     { background: rgba(167,139,250,0.13); color: #A78BFA;       border: 1px solid rgba(167,139,250,0.25); }
+.badge-tener     { background: rgba(3,239,98,0.13);   color: #03EF62;       border: 1px solid rgba(3,239,98,0.25); }
+.badge-season    { background: rgba(96,165,250,0.13); color: #60A5FA;       border: 1px solid rgba(96,165,250,0.25); }
+.badge-verb      { background: rgba(251,191,36,0.13); color: #FBbf24;       border: 1px solid rgba(251,191,36,0.25); }
+.badge-greeting  { background: rgba(251,113,133,0.13);color: #FB7185;       border: 1px solid rgba(251,113,133,0.25); }
+.badge-goodbye   { background: rgba(251,113,133,0.13);color: #FB7185;       border: 1px solid rgba(251,113,133,0.25); }
+.badge-howru     { background: rgba(52,211,153,0.13); color: #34D399;       border: 1px solid rgba(52,211,153,0.25); }
+.badge-intro     { background: rgba(251,191,36,0.13); color: #FBbf24;       border: 1px solid rgba(251,191,36,0.25); }
+.badge-class     { background: rgba(99,102,241,0.13); color: #818CF8;       border: 1px solid rgba(99,102,241,0.25); }
+
+.card-term { font-size: clamp(1.1rem, 4.5vw, 1.55rem); font-weight: 800; color: var(--text-1); line-height: 1.2; letter-spacing: -0.4px; }
+.card-gender { font-size: 0.68rem; color: var(--text-3); margin-top: 4px; font-family: 'Space Mono', monospace; }
+.card-section { font-size: 0.63rem; color: var(--text-3); margin-top: 4px; font-family: 'Space Mono', monospace; }
+.card-def { font-size: clamp(0.88rem, 2.8vw, 1rem); font-weight: 500; color: var(--text-1); line-height: 1.65; }
+.card-hint { font-size: 0.74rem; color: var(--accent2); margin-top: 10px; font-style: italic; line-height: 1.45; opacity: 0.9; }
+.tap-hint { font-size: 0.68rem; color: var(--text-3); font-family: 'Space Mono', monospace; margin-bottom: 14px; }
+
+.nav-btns { display: flex; gap: 10px; width: 100%; }
+.nav-btn { flex: 1; padding: 15px 10px; border: none; border-radius: 14px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: all 0.12s; min-height: 52px; letter-spacing: -0.2px; }
+.nav-btn:active { transform: scale(0.96); }
+.btn-prev { background: var(--surface-2); color: var(--text-2); border: 1.5px solid var(--border); }
+.btn-prev:hover { background: var(--surface-3); }
+.btn-next { background: var(--accent); color: var(--accent-fg); flex: 2; }
+.btn-next:hover { filter: brightness(1.08); }
+
+/* ══════════════════
+   QUIZ MODE
+══════════════════ */
+#quiz-mode { display: none; flex-direction: column; }
+.quiz-meta-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.quiz-meta-left { font-family: 'Space Mono', monospace; font-size: 0.68rem; color: var(--text-3); }
+.quiz-meta-right { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-2); }
+.quiz-meta-right strong { color: var(--correct); font-size: 0.95rem; }
+
+.quiz-q-card { background: var(--q-bg); border: 1.5px solid var(--accent); border-radius: 18px; overflow: hidden; margin-bottom: 12px; box-shadow: 0 0 0 3px var(--glow), 0 8px 28px rgba(0,0,0,0.3); }
+.quiz-q-header { background: var(--accent); padding: 9px 16px; }
+.quiz-q-type { font-size: 0.63rem; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent-fg); font-family: 'Space Mono', monospace; }
+.quiz-q-body { padding: 16px 18px 14px; }
+.quiz-q-term { font-size: clamp(0.97rem, 3.8vw, 1.25rem); font-weight: 700; color: #FFFFFF; line-height: 1.4; letter-spacing: -0.2px; }
+.quiz-q-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { font-family: 'Space Mono', monospace; font-size: 0.63rem; padding: 3px 9px; border-radius: 99px; }
+.chip-cat { background: rgba(255,255,255,0.06); color: var(--text-2); border: 1px solid var(--border); }
+
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 12px; }
+.quiz-option {
+  padding: 14px 13px; border: 1.5px solid var(--border); border-radius: 14px;
+  background: var(--surface-1); color: var(--text-1);
+  font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.85rem;
+  cursor: pointer; transition: all 0.12s; text-align: left; line-height: 1.45; min-height: 56px;
+}
+.quiz-option:hover:not(:disabled) { background: var(--surface-2); border-color: var(--accent); transform: translateY(-1px); }
+.quiz-option:active:not(:disabled) { transform: scale(0.97); }
+.quiz-option:disabled { cursor: default; }
+@keyframes pop-correct { 0%{transform:scale(1);}40%{transform:scale(1.04);}100%{transform:scale(1);} }
+@keyframes shake-wrong  { 0%,100%{transform:translateX(0);}20%{transform:translateX(-5px);}40%{transform:translateX(5px);}60%{transform:translateX(-4px);}80%{transform:translateX(4px);} }
+.quiz-option.correct { border-color: var(--correct); background: rgba(3,239,98,0.1); color: var(--correct); animation: pop-correct 0.32s ease; }
+.quiz-option.wrong   { border-color: var(--wrong);   background: rgba(255,90,90,0.1); color: var(--wrong);   animation: shake-wrong  0.38s ease; }
+
+.quiz-feedback { display: none; align-items: flex-start; gap: 10px; padding: 13px 15px; border-radius: 14px; font-weight: 600; font-size: 0.84rem; line-height: 1.55; margin-bottom: 12px; }
+.quiz-feedback.show { display: flex; }
+.fb-icon { font-size: 1.05rem; flex-shrink: 0; margin-top: 1px; }
+.fb-body { flex: 1; }
+.fb-hint { display: block; margin-top: 3px; font-weight: 400; opacity: 0.82; font-size: 0.8rem; }
+.correct-fb { background: rgba(3,239,98,0.08);   border: 1px solid rgba(3,239,98,0.22);   color: var(--correct); }
+.wrong-fb   { background: rgba(255,90,90,0.08);  border: 1px solid rgba(255,90,90,0.22);  color: var(--wrong); }
+
+.quiz-next-btn { width: 100%; padding: 15px; border: none; border-radius: 14px; background: var(--accent); color: var(--accent-fg); font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.97rem; cursor: pointer; display: none; letter-spacing: -0.2px; transition: filter 0.12s; }
+.quiz-next-btn:hover { filter: brightness(1.08); }
+.quiz-next-btn.show { display: block; }
+
+.results-screen { display: none; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 12px 0 8px; }
+.results-screen.show { display: flex; }
+.results-ring { position: relative; width: 130px; height: 130px; margin-bottom: 2px; }
+.results-ring svg { transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: var(--surface-2); stroke-width: 9; }
+.ring-fg { fill: none; stroke: var(--accent); stroke-width: 9; stroke-linecap: round; stroke-dasharray: 345; stroke-dashoffset: 345; transition: stroke-dashoffset 0.85s cubic-bezier(0.4,0,0.2,1); }
+.ring-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-score { font-size: 1.75rem; font-weight: 800; color: var(--text-1); line-height: 1; }
+.ring-denom { font-size: 0.65rem; color: var(--text-3); font-family: 'Space Mono', monospace; margin-top: 2px; }
+.results-msg { font-size: 1.1rem; font-weight: 700; }
+.results-sub { color: var(--text-2); font-size: 0.84rem; max-width: 280px; line-height: 1.55; }
+.restart-btn { padding: 14px 40px; border: none; border-radius: 14px; background: var(--accent); color: var(--accent-fg); font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 4px; }
+.restart-btn:hover { filter: brightness(1.08); }
+
+/* ══════════════════
+   STUDY SHEET
+══════════════════ */
+#sheet-mode { display: none; flex-direction: column; gap: 12px; }
+.sheet-section { background: var(--surface-1); border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; }
+.sheet-sec-title { padding: 10px 16px; background: rgba(255,255,255,0.025); border-bottom: 1px solid var(--border); font-size: 0.68rem; font-weight: 700; letter-spacing: 1.2px; color: var(--accent); text-transform: uppercase; font-family: 'Space Mono', monospace; }
+.sheet-row { padding: 10px 16px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 190px 1fr; gap: 14px; align-items: baseline; }
+.sheet-row:last-child { border-bottom: none; }
+.sheet-term { font-weight: 700; color: var(--text-1); font-size: 0.85rem; line-height: 1.45; word-break: break-word; }
+.sheet-def  { font-size: 0.82rem; color: var(--text-2); line-height: 1.6; }
+
+/* ══════════════════
+   BOTTOM NAV
+══════════════════ */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: calc(60px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(22,33,48,0.95);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.bottom-nav-inner { display: flex; width: 100%; max-width: 400px; }
+.nav-tab { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: none; background: transparent; cursor: pointer; padding: 8px 4px; transition: all 0.14s; color: var(--text-3); -webkit-tap-highlight-color: transparent; }
+.nav-tab:active { transform: scale(0.88); }
+.nav-tab.active { color: var(--accent); }
+.tab-icon { font-size: 1.25rem; line-height: 1; }
+.tab-label { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 0.6rem; letter-spacing: 0.3px; }
+.tab-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0; transition: opacity 0.14s; margin-top: 1px; }
+.nav-tab.active .tab-dot { opacity: 1; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:520px){
+  .quiz-options { grid-template-columns: 1fr; }
+  .sheet-row { grid-template-columns: 1fr; gap: 3px; }
+  .sheet-def { color: var(--text-1); opacity: 0.82; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-flag">🇪🇸</span>
+    <div class="topbar-text">
+      <h1>Español 1 — Unidad 4</h1>
+      <p>Unit 4 · Shopping &amp; EOC Review</p>
+    </div>
+  </div>
+  <button class="theme-toggle" onclick="toggleThemePanel()" title="Change theme">🎨</button>
+</div>
+
+<div class="theme-panel" id="theme-panel">
+  <span class="theme-panel-label">Theme</span>
+  <div class="swatches">
+    <button class="swatch active" data-t="orange" onclick="setTheme('orange',this)" title="Orange"></button>
+    <button class="swatch"        data-t="green"  onclick="setTheme('green',this)"  title="DataCamp"></button>
+    <button class="swatch"        data-t="purple" onclick="setTheme('purple',this)" title="Purple"></button>
+    <button class="swatch"        data-t="rose"   onclick="setTheme('rose',this)"   title="Rose"></button>
+  </div>
+</div>
+
+<div class="filter-wrap">
+  <div class="filter-strip" id="filter-row"></div>
+</div>
+
+<div class="content">
+
+  <!-- FLASHCARDS -->
+  <div id="flashcard-mode">
+    <div class="progress-row">
+      <span class="progress-counter"><strong id="fc-num">1</strong> / <span id="fc-total">1</span></span>
+      <div class="progress-track"><div class="progress-fill" id="fc-fill"></div></div>
+      <span class="progress-pct" id="fc-pct">0%</span>
+    </div>
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="flashcard-inner">
+        <div class="card-face card-front">
+          <div class="card-eyebrow">Spanish Term</div>
+          <div class="card-badge" id="fc-badge"></div>
+          <div class="card-term" id="fc-word"></div>
+          <div class="card-gender" id="fc-gender"></div>
+          <div class="card-section" id="fc-section"></div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-eyebrow">English Translation</div>
+          <div class="card-def" id="fc-def"></div>
+          <div class="card-hint" id="fc-hint"></div>
+        </div>
+      </div>
+    </div>
+    <p class="tap-hint">👆 Tap card to flip</p>
+    <div class="nav-btns">
+      <button class="nav-btn btn-prev" onclick="prevCard()">← Back</button>
+      <button class="nav-btn btn-next" onclick="nextCard()">Next →</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-mode">
+    <div class="quiz-meta-row">
+      <span class="quiz-meta-left">QUESTION <span id="q-num">1</span> OF <span id="q-total">1</span></span>
+      <span class="quiz-meta-right"><strong id="score-display">0</strong> correct</span>
+    </div>
+    <div class="quiz-q-card" id="quiz-q-box">
+      <div class="quiz-q-header">
+        <span class="quiz-q-type" id="quiz-q-label">WHAT DOES THIS MEAN?</span>
+      </div>
+      <div class="quiz-q-body">
+        <div class="quiz-q-term" id="quiz-word"></div>
+        <div class="quiz-q-meta">
+          <span class="chip chip-cat" id="quiz-cat"></span>
+        </div>
+      </div>
+    </div>
+    <div class="quiz-options" id="quiz-options"></div>
+    <div class="quiz-feedback" id="quiz-feedback">
+      <span class="fb-icon" id="fb-icon"></span>
+      <div class="fb-body">
+        <span id="fb-main"></span>
+        <span class="fb-hint" id="fb-hint"></span>
+      </div>
+    </div>
+    <button class="quiz-next-btn" id="quiz-next-btn" onclick="nextQuestion()">Next Question →</button>
+    <div class="results-screen" id="results-screen">
+      <div class="results-ring">
+        <svg viewBox="0 0 130 130" width="130" height="130">
+          <circle class="ring-bg" cx="65" cy="65" r="55"/>
+          <circle class="ring-fg" id="ring-fg" cx="65" cy="65" r="55"/>
+        </svg>
+        <div class="ring-inner">
+          <div class="ring-score" id="final-score">0</div>
+          <div class="ring-denom" id="ring-denom">/0</div>
+        </div>
+      </div>
+      <div class="results-msg" id="results-msg"></div>
+      <div class="results-sub" id="results-sub"></div>
+      <button class="restart-btn" onclick="restartQuiz()">Try Again 🔄</button>
+    </div>
+  </div>
+
+  <!-- STUDY SHEET -->
+  <div id="sheet-mode"></div>
+
+</div>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-tab active" id="tab-flashcard" onclick="switchMode('flashcard')">
+      <span class="tab-icon">🃏</span>
+      <span class="tab-label">Flashcards</span>
+      <span class="tab-dot"></span>
+    </button>
+    <button class="nav-tab" id="tab-quiz" onclick="switchMode('quiz')">
+      <span class="tab-icon">⚡</span>
+      <span class="tab-label">Quiz</span>
+      <span class="tab-dot"></span>
+    </button>
+    <button class="nav-tab" id="tab-sheet" onclick="switchMode('sheet')">
+      <span class="tab-icon">📋</span>
+      <span class="tab-label">Study Sheet</span>
+      <span class="tab-dot"></span>
+    </button>
+  </div>
+</nav>
+
+<script>
+/* ══════════════════════════════════════
+   VOCABULARY DATA
+   — Unidad 4 Lección 1 (front sheet)
+   — EOC Review (back sheet)
+══════════════════════════════════════ */
+const allVocab = [
+
+  /* ── SHOPPING ── */
+  {word:"el centro comercial",   def:"the mall / shopping center",      hint:"Centro = center, comercial = commercial. ¡Vamos al mall!",                   category:"Shopping",  type:"shopping"},
+  {word:"¿cuánto cuesta(n)?",    def:"how much does it/do they cost?",  hint:"Cuesta = costs (singular), cuestan = cost (plural).",                        category:"Shopping",  type:"shopping"},
+  {word:"el dinero",             def:"the money",                       hint:"Dinero → think 'diner' (you need money to eat!)",                            category:"Shopping",  type:"shopping"},
+  {word:"el dólar",              def:"the dollar",                      hint:"Same word, just add the accent! El dólar.",                                  category:"Shopping",  type:"shopping"},
+  {word:"el euro",               def:"the euro",                        hint:"Same in English. Used in Spain and most of Europe.",                         category:"Shopping",  type:"shopping"},
+  {word:"ir de compras",         def:"to go shopping",                  hint:"Ir = to go, compras = shopping. Ir de compras = go shopping.",               category:"Shopping",  type:"shopping"},
+  {word:"pagar",                 def:"to pay",                          hint:"Pay → pagar. Easy cognate to remember!",                                     category:"Shopping",  type:"shopping"},
+  {word:"el precio",             def:"the price",                       hint:"Price → precio. Very similar!",                                              category:"Shopping",  type:"shopping"},
+  {word:"la tienda",             def:"the store / shop",                hint:"Think 'tend' (a store tends to sell things). La tienda.",                    category:"Shopping",  type:"shopping"},
+  {word:"la caja registradora",  def:"the cash register",               hint:"Caja = box/register, registradora = recording. It records sales!",          category:"Shopping",  type:"shopping"},
+  {word:"el cajero / la cajera", def:"the cashier",                     hint:"From caja (register). El cajero (male), la cajera (female).",                category:"Shopping",  type:"shopping"},
+
+  /* ── CLOTHING ── */
+  {word:"la blusa",              def:"the blouse",                      hint:"Blusa → blouse. Near-identical!",                                            category:"Clothing",  type:"clothing"},
+  {word:"los calcetines",        def:"the socks",                       hint:"Remember: los calcetines cover your calves! (cal-ce-tines)",                 category:"Clothing",  type:"clothing"},
+  {word:"la camisa",             def:"the shirt (button-up)",           hint:"La camisa = dress/button shirt. Think formal.",                              category:"Clothing",  type:"clothing"},
+  {word:"la camiseta / la franela",def:"the t-shirt",                   hint:"Camiseta = little camisa. La franela is used in Venezuela/Caribbean.",       category:"Clothing",  type:"clothing"},
+  {word:"la chaqueta",           def:"the jacket",                      hint:"Chaqueta → jacket. Almost the same word!",                                   category:"Clothing",  type:"clothing"},
+  {word:"el gorro",              def:"the knit hat / beanie",           hint:"El gorro = snug winter hat. El sombrero = wide-brimmed hat.",                category:"Clothing",  type:"clothing"},
+  {word:"la gorra",              def:"the baseball cap",                hint:"La gorra = cap with a brim. Different from el gorro!",                       category:"Clothing",  type:"clothing"},
+  {word:"los jeans",             def:"the jeans",                       hint:"Same word! Los jeans. Borrowed directly from English.",                      category:"Clothing",  type:"clothing"},
+  {word:"los pantalones",        def:"the pants / trousers",            hint:"Always plural in Spanish. Los pantalones.",                                  category:"Clothing",  type:"clothing"},
+  {word:"los pantalones cortos", def:"the shorts",                      hint:"Cortos = short. Pantalones cortos = short pants.",                           category:"Clothing",  type:"clothing"},
+  {word:"los pantalones deportivos",def:"the sweatpants / track pants", hint:"Deportivos = sporty. Pantalones deportivos = athletic pants.",               category:"Clothing",  type:"clothing"},
+  {word:"la ropa",               def:"the clothing / clothes",          hint:"La ropa is always singular even though it means all clothing.",              category:"Clothing",  type:"clothing"},
+  {word:"el sombrero",           def:"the hat (wide-brimmed)",          hint:"El sombrero = wide hat (cowboy, sun hat). El gorro = beanie.",               category:"Clothing",  type:"clothing"},
+  {word:"el vestido",            def:"the dress",                       hint:"Vestido → dressed. Ponerse el vestido = put on the dress.",                  category:"Clothing",  type:"clothing"},
+  {word:"los zapatos",           def:"the shoes",                       hint:"Los zapatos. Think 'zappers' on your feet!",                                 category:"Clothing",  type:"clothing"},
+  {word:"los zapatos de tenis",  def:"the sneakers / tennis shoes",     hint:"Literally 'tennis shoes'. Common in Latin America for sneakers.",            category:"Clothing",  type:"clothing"},
+  {word:"las botas",             def:"the boots",                       hint:"Boots → botas. Easy one!",                                                   category:"Clothing",  type:"clothing"},
+  {word:"el impermeable",        def:"the raincoat",                    hint:"Impermeable = waterproof. Makes sense — it's impermeable to rain!",          category:"Clothing",  type:"clothing"},
+  {word:"la falda",              def:"the skirt",                       hint:"La falda. No English cognate — just memorize this one.",                     category:"Clothing",  type:"clothing"},
+  {word:"el suéter",             def:"the sweater",                     hint:"Suéter → sweater. Same word with accent!",                                   category:"Clothing",  type:"clothing"},
+  {word:"la sudadera (con capucha)",def:"the sweatshirt (hoodie)",      hint:"Sudadera = sweat + -adera. Con capucha = with hood.",                        category:"Clothing",  type:"clothing"},
+  {word:"el abrigo",             def:"the coat / overcoat",             hint:"El abrigo is heavier than la chaqueta. Big winter coat.",                    category:"Clothing",  type:"clothing"},
+  {word:"la pijama",             def:"the pajamas",                     hint:"Pijama → pajama. Same word!",                                                category:"Clothing",  type:"clothing"},
+  {word:"las sandalias",         def:"the sandals",                     hint:"Sandalias → sandals. Near-identical!",                                       category:"Clothing",  type:"clothing"},
+  {word:"las gafas de sol / los lentes de sol",def:"the sunglasses",   hint:"Gafas/lentes = glasses/lenses, de sol = of sun. Sunglasses!",                category:"Clothing",  type:"clothing"},
+  {word:"los guantes",           def:"the gloves",                      hint:"Los guantes. Think 'gauntlets' — medieval gloves!",                          category:"Clothing",  type:"clothing"},
+  {word:"la bufanda",            def:"the scarf",                       hint:"La bufanda. No cognate — memorize: BU-fan-da wraps around you.",             category:"Clothing",  type:"clothing"},
+  {word:"el paraguas / la sombrilla",def:"the umbrella",               hint:"Para = stops, aguas = water. Paraguas = water-stopper! Sombrilla = little shade.",category:"Clothing",type:"clothing"},
+  {word:"la bolsa / la cartera", def:"the bag / purse / wallet",        hint:"Bolsa = bag or purse, cartera = wallet. Both used by region.",               category:"Clothing",  type:"clothing"},
+  {word:"llevar",                def:"to wear / to carry / to take",    hint:"Llevar has 3 meanings! Context tells you which one.",                        category:"Clothing",  type:"clothing"},
+
+  /* ── DESCRIBING CLOTHING ── */
+  {word:"feo / fea",             def:"ugly",                            hint:"¡Ese vestido es muy feo! (That dress is very ugly!)",                        category:"Adjectives", type:"clothing"},
+  {word:"nuevo / nueva",         def:"new",                             hint:"New → nuevo/nueva. Use it to brag about your new outfit!",                   category:"Adjectives", type:"clothing"},
+  {word:"viejo / vieja",         def:"old",                             hint:"Viejo/vieja = old. El viejo sombrero = the old hat.",                        category:"Adjectives", type:"clothing"},
+
+  /* ── COLORS ── */
+  {word:"rosado / rosada",       def:"pink",                            hint:"Rosa = rose (flower). Rosado = rosy = pink!",                                category:"Colors",    type:"color"},
+  {word:"morado / morada",       def:"purple",                          hint:"Morado. Think mora (blackberry) — dark purple berry!",                       category:"Colors",    type:"color"},
+  {word:"amarillo / amarilla",   def:"yellow",                          hint:"Amarillo. Think 'amaryllis' — yellow flower.",                               category:"Colors",    type:"color"},
+  {word:"anaranjado / anaranjada",def:"orange",                         hint:"Naranja = orange (fruit). Anaranjado = orange-colored.",                     category:"Colors",    type:"color"},
+  {word:"azul",                  def:"blue",                            hint:"Azul (same plural: azules). Azure = blue!",                                  category:"Colors",    type:"color"},
+  {word:"blanco / blanca",       def:"white",                           hint:"Blanco. Think blank page = white.",                                          category:"Colors",    type:"color"},
+  {word:"marrón (pl: marrones)", def:"brown",                           hint:"Marrón → maroon (dark brownish-red). Close enough!",                         category:"Colors",    type:"color"},
+  {word:"negro / negra",         def:"black",                           hint:"Negro. Think 'night' → darkness → black.",                                   category:"Colors",    type:"color"},
+  {word:"rojo / roja",           def:"red",                             hint:"Rojo. Think rouge (French/English for red makeup).",                         category:"Colors",    type:"color"},
+  {word:"verde",                 def:"green",                           hint:"Verde. Verde = green in Italian/Portuguese too!",                            category:"Colors",    type:"color"},
+  {word:"gris",                  def:"gray",                            hint:"Gris. Think 'grisly' — dark and gray.",                                      category:"Colors",    type:"color"},
+
+  /* ── TENER EXPRESSIONS ── */
+  {word:"tener calor",           def:"to be hot (to feel hot)",         hint:"Calor = heat. Tengo calor = I'm hot. NOT 'estoy caliente'!",                 category:"Tener Expressions", type:"tener"},
+  {word:"tener frío",            def:"to be cold (to feel cold)",       hint:"Frío = cold. Tengo frío = I'm cold.",                                        category:"Tener Expressions", type:"tener"},
+  {word:"tener razón",           def:"to be right / correct",           hint:"Razón = reason. Having reason = being right. Tienes razón = you're right.",  category:"Tener Expressions", type:"tener"},
+  {word:"tener suerte",          def:"to be lucky",                     hint:"Suerte = luck. ¡Tienes mucha suerte! = You're so lucky!",                    category:"Tener Expressions", type:"tener"},
+  {word:"tener hambre",          def:"to be hungry",                    hint:"Hambre = hunger. Tengo hambre = I'm hungry.",                                category:"Tener Expressions", type:"tener"},
+  {word:"tener sed",             def:"to be thirsty",                   hint:"Sed = thirst. Tengo sed = I'm thirsty.",                                     category:"Tener Expressions", type:"tener"},
+
+  /* ── SEASONS & DIRECTIONS ── */
+  {word:"la estación (pl: las estaciones)",def:"the season",            hint:"Estación also means station (bus/train). Context tells you which!",          category:"Seasons & Directions", type:"season"},
+  {word:"el invierno",           def:"the winter",                      hint:"Invierno → think 'inverted' sun (less sun in winter).",                      category:"Seasons & Directions", type:"season"},
+  {word:"el otoño",              def:"the fall / autumn",               hint:"Otoño → autumn. No great cognate — just memorize it.",                       category:"Seasons & Directions", type:"season"},
+  {word:"la primavera",          def:"the spring",                      hint:"Prima = first, vera = truth/green. First green season!",                     category:"Seasons & Directions", type:"season"},
+  {word:"el verano",             def:"the summer",                      hint:"Verano → think 'vernal' (spring/warmth). Hot season.",                      category:"Seasons & Directions", type:"season"},
+  {word:"el norte",              def:"the north",                       hint:"Norte → north. Same first letter, easy!",                                    category:"Seasons & Directions", type:"season"},
+  {word:"el sur",                def:"the south",                       hint:"Sur → south. Think 'sur-face' below you.",                                   category:"Seasons & Directions", type:"season"},
+  {word:"el este",               def:"the east",                        hint:"Este → east. Almost the same word!",                                         category:"Seasons & Directions", type:"season"},
+  {word:"el oeste",              def:"the west",                        hint:"Oeste → west. Starts with 'o' like 'occidento' (western).",                 category:"Seasons & Directions", type:"season"},
+
+  /* ── VERBS ── */
+  {word:"cerrar (ie)",           def:"to close",                        hint:"Stem-changer: cerrar → cierro/cierras/cierra. The e→ie in stressed forms.",  category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"empezar (ie)",          def:"to begin / to start",             hint:"Empezar → empiezo. Remember: e→ie in yo/tú/él/ellos forms.",                category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"entender (ie)",         def:"to understand",                   hint:"Entender → entiendo. Think 'intend to understand'.",                         category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"pensar (ie)",           def:"to think",                        hint:"Pensar → pienso. Pens = thoughts (a pen writes your thoughts!)",             category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"preferir (ie)",         def:"to prefer",                       hint:"Preferir → prefiero. Cognate! Same as 'prefer'.",                            category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"querer (ie)",           def:"to want / to love",               hint:"Querer → quiero. ¡Te quiero! = I love you! Also 'I want'.",                  category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"jugar (ue)",            def:"to play",                         hint:"Jugar → juego (ue stem-changer). Games = juegos.",                           category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"comprar",               def:"to buy",                          hint:"Comprar. Think 'compare prices before you buy'!",                            category:"Verbs (ie stem-changers)", type:"verb"},
+  {word:"durante",               def:"during",                          hint:"Durante → during. Easy cognate!",                                            category:"Verbs (ie stem-changers)", type:"verb"},
+
+  /* ── GREETINGS (EOC) ── */
+  {word:"Buenos días",           def:"Good morning",                    hint:"Días = days (plural). Buenos días until noon.",                              category:"Greetings", type:"greeting"},
+  {word:"Buenas tardes",         def:"Good afternoon",                  hint:"Tardes = afternoons. Use from noon until sunset.",                           category:"Greetings", type:"greeting"},
+  {word:"Buenas noches",         def:"Good evening / Good night",       hint:"Noches = nights. Also used when going to bed.",                              category:"Greetings", type:"greeting"},
+  {word:"Hola",                  def:"Hello / Hi",                      hint:"Universal! Works any time of day.",                                          category:"Greetings", type:"greeting"},
+
+  /* ── GOODBYES (EOC) ── */
+  {word:"Adiós",                 def:"Goodbye",                         hint:"Adios → goodbye. A Dios = to God (old farewell phrase).",                   category:"Say Goodbye", type:"goodbye"},
+  {word:"Hasta luego",           def:"See you later",                   hint:"Hasta = until, luego = later. Until later!",                                 category:"Say Goodbye", type:"goodbye"},
+  {word:"Hasta mañana",          def:"See you tomorrow",                hint:"Hasta = until, mañana = tomorrow. Until tomorrow!",                          category:"Say Goodbye", type:"goodbye"},
+
+  /* ── HOW ARE YOU (EOC) ── */
+  {word:"¿Cómo estás?",          def:"How are you? (informal)",         hint:"Use with friends (tú form). ¿Cómo está usted? = formal.",                   category:"How Are You", type:"howru"},
+  {word:"¿Cómo está usted?",     def:"How are you? (formal)",           hint:"Usted = formal you. Use with teachers, adults.",                            category:"How Are You", type:"howru"},
+  {word:"¿Qué tal?",             def:"What's up? / How's it going?",    hint:"Very casual. ¿Qué tal? = What's up?",                                       category:"How Are You", type:"howru"},
+  {word:"¿Qué pasa?",            def:"What's happening? / What's up?",  hint:"Pasa = passes/happens. ¿Qué pasa? = What's going on?",                     category:"How Are You", type:"howru"},
+  {word:"Bien",                  def:"Good / Well",                     hint:"Bien = good/well. ¡Estoy muy bien! = I'm very well!",                       category:"How Are You", type:"howru"},
+  {word:"Mal",                   def:"Bad / Badly",                     hint:"Mal = bad. Estoy mal = I'm not doing well.",                                 category:"How Are You", type:"howru"},
+  {word:"Más o menos",           def:"So-so / More or less",            hint:"Más = more, menos = less. More or less = so-so.",                            category:"How Are You", type:"howru"},
+  {word:"Muy bien",              def:"Very well / Very good",           hint:"Muy = very, bien = well. Estoy muy bien = I'm doing great!",                 category:"How Are You", type:"howru"},
+  {word:"Regular",               def:"So-so / OK (not great)",          hint:"Regular in Spanish = meh/OK. Lower than 'bien'.",                           category:"How Are You", type:"howru"},
+  {word:"¿Y tú? / ¿Y usted?",   def:"And you? (informal / formal)",    hint:"Y = and. ¿Y tú? = casual reply, ¿Y usted? = formal.",                       category:"How Are You", type:"howru"},
+
+  /* ── INTRODUCTIONS (EOC) ── */
+  {word:"¿Cómo se llama?",       def:"What is his/her/your (formal) name?",hint:"Se llama = he/she/you(formal) is called. ¿Cómo se llama? = What's their name?",category:"Introductions",type:"intro"},
+  {word:"¿Cómo te llamas?",      def:"What is your name? (informal)",   hint:"Te llamas = you are called (informal). ¿Cómo te llamas? = What's your name?",category:"Introductions",type:"intro"},
+  {word:"Me llamo…",             def:"My name is… (lit: I call myself…)",hint:"Me llamo = I call myself. Me llamo Marco.",                               category:"Introductions",type:"intro"},
+  {word:"Te / Le presento a…",   def:"Let me introduce you to… (inf/formal)",hint:"Presento = I present/introduce. Te = informal, Le = formal.",         category:"Introductions",type:"intro"},
+  {word:"Encantado(a)",          def:"Pleased to meet you / Delighted",  hint:"Encantado (m) / Encantada (f). Like 'enchanted' to meet you!",             category:"Introductions",type:"intro"},
+  {word:"El gusto es mío",       def:"The pleasure is mine",             hint:"Gusto = pleasure/taste. El gusto es mío = the pleasure is mine.",          category:"Introductions",type:"intro"},
+  {word:"Igualmente",            def:"Likewise / Same to you",           hint:"Igual = equal/same. Igualmente = equally / likewise.",                     category:"Introductions",type:"intro"},
+
+  /* ── CLASSROOM PHRASES (EOC) ── */
+  {word:"Levanten la mano",      def:"Raise your hand",                 hint:"Levanten = raise (pl command), la mano = the hand.",                        category:"Classroom Phrases", type:"class"},
+  {word:"Más despacio, por favor",def:"More slowly, please",            hint:"Más = more, despacio = slowly. Say this when the teacher talks too fast!",  category:"Classroom Phrases", type:"class"},
+  {word:"No sé",                 def:"I don't know",                    hint:"Sé = I know (from saber). No sé = I don't know.",                           category:"Classroom Phrases", type:"class"},
+  {word:"¿Qué quiere decir…?",   def:"What does … mean?",               hint:"Quiere decir = wants to say = means. Useful question!",                    category:"Classroom Phrases", type:"class"},
+  {word:"Repitan, por favor",    def:"Repeat, please (plural command)", hint:"Repitan = repeat (ustedes command). Repitan, por favor.",                   category:"Classroom Phrases", type:"class"},
+  {word:"Saquen una hoja de papel",def:"Take out a sheet of paper",     hint:"Sacar = to take out, hoja = sheet, papel = paper.",                         category:"Classroom Phrases", type:"class"},
+  {word:"Siéntense",             def:"Sit down (plural command)",        hint:"Siéntense = seat yourselves. Levántense = stand up (opposite).",           category:"Classroom Phrases", type:"class"},
+  {word:"¿Cómo se dice…?",       def:"How do you say…?",                hint:"Se dice = one says / it is said. ¿Cómo se dice 'hello'? → Se dice 'hola'.",category:"Classroom Phrases", type:"class"},
+  {word:"¿Cómo se escribe…?",    def:"How do you write / spell…?",      hint:"Se escribe = it is written. ¿Cómo se escribe tu nombre?",                  category:"Classroom Phrases", type:"class"},
+  {word:"Abran / Cierren los libros",def:"Open / Close the books",       hint:"Abran = open (pl), cierren = close (pl). Abran los libros en la página 5.",category:"Classroom Phrases", type:"class"},
+  {word:"¿De dónde eres? / Es de…",def:"Where are you from? / He/she is from…",hint:"Eres = you are (tú), es = he/she is. ¿De dónde eres? Soy de Florida.",category:"Classroom Phrases", type:"class"},
+];
+
+/* ── THEME ── */
+function toggleThemePanel(){document.getElementById('theme-panel').classList.toggle('open');}
+function setTheme(t,btn){
+  if(t==='orange') document.body.removeAttribute('data-theme');
+  else document.body.setAttribute('data-theme',t);
+  document.querySelectorAll('.swatch').forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('theme-panel').classList.remove('open');
+}
+
+/* ── FILTERS ── */
+const categories=['All',...new Set(allVocab.map(v=>v.category))];
+let activeCategory='All', filteredVocab=[...allVocab];
+
+function buildFilters(){
+  const row=document.getElementById('filter-row');
+  categories.forEach(cat=>{
+    const btn=document.createElement('button');
+    btn.className='filter-btn'+(cat==='All'?' active':'');
+    const n=cat==='All'?allVocab.length:allVocab.filter(v=>v.category===cat).length;
+    btn.innerHTML=cat+`<span class="count-badge">${n}</span>`;
+    btn.onclick=()=>setFilter(cat);
+    row.appendChild(btn);
+  });
+}
+function setFilter(cat){
+  activeCategory=cat;
+  document.querySelectorAll('.filter-btn').forEach((b,i)=>b.classList.toggle('active',categories[i]===cat));
+  filteredVocab=cat==='All'?[...allVocab]:allVocab.filter(v=>v.category===cat);
+  fcIndex=0; updateCard();
+  if(currentMode==='quiz') startQuiz();
+  if(currentMode==='sheet') buildSheet();
+  document.querySelector('.filter-btn.active')?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+
+/* ── BADGE HELPERS ── */
+const typeClass={shopping:'badge-shopping',clothing:'badge-clothing',color:'badge-color',tener:'badge-tener',season:'badge-season',verb:'badge-verb',greeting:'badge-greeting',goodbye:'badge-goodbye',howru:'badge-howru',intro:'badge-intro',class:'badge-class'};
+const typeLabel={shopping:'🛍 Shopping',clothing:'👕 Ropa',color:'🎨 Color',tener:'💪 Tener',season:'🍂 Season',verb:'🔤 Verb',greeting:'👋 Greeting',goodbye:'👋 Goodbye',howru:'😊 How Are You',intro:'🤝 Intro',class:'📚 Clase'};
+function bClass(t){return typeClass[t]||'badge-shopping';}
+function bLabel(t){return typeLabel[t]||t;}
+
+/* ── FLASHCARDS ── */
+let fcIndex=0,currentMode='flashcard';
+function updateCard(){
+  if(!filteredVocab.length) return;
+  const c=filteredVocab[fcIndex];
+  const total=filteredVocab.length;
+  const pct=Math.round(((fcIndex+1)/total)*100);
+  const badge=document.getElementById('fc-badge');
+  badge.textContent=bLabel(c.type); badge.className='card-badge '+bClass(c.type);
+  document.getElementById('fc-word').textContent=c.word;
+  document.getElementById('fc-gender').textContent='';
+  document.getElementById('fc-section').textContent=c.category;
+  document.getElementById('fc-def').textContent=c.def;
+  document.getElementById('fc-hint').textContent='💡 '+c.hint;
+  document.getElementById('fc-num').textContent=fcIndex+1;
+  document.getElementById('fc-total').textContent=total;
+  document.getElementById('fc-pct').textContent=pct+'%';
+  document.getElementById('fc-fill').style.width=pct+'%';
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+function flipCard(){document.getElementById('flashcard').classList.toggle('flipped');}
+function nextCard(){fcIndex=(fcIndex+1)%filteredVocab.length;updateCard();}
+function prevCard(){fcIndex=(fcIndex-1+filteredVocab.length)%filteredVocab.length;updateCard();}
+
+/* ── QUIZ ── */
+let quizOrder=[],quizIndex=0,score=0,answered=false;
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function startQuiz(){
+  quizOrder=shuffle(filteredVocab);
+  quizIndex=0;score=0;answered=false;
+  document.getElementById('results-screen').classList.remove('show');
+  document.getElementById('quiz-q-box').style.display='';
+  document.getElementById('quiz-options').style.display='';
+  document.getElementById('score-display').textContent=0;
+  document.getElementById('q-total').textContent=quizOrder.length;
+  showQuestion();
+}
+
+function showQuestion(){
+  answered=false;
+  const fb=document.getElementById('quiz-feedback');
+  fb.classList.remove('show','correct-fb','wrong-fb');
+  document.getElementById('quiz-next-btn').classList.remove('show');
+  const q=quizOrder[quizIndex];
+  const askStoE=Math.random()>0.35; // Spanish→English or English→Spanish
+
+  const qWord=document.getElementById('quiz-word');
+  document.getElementById('quiz-q-label').textContent=askStoE?'WHAT DOES THIS MEAN IN ENGLISH?':'HOW DO YOU SAY THIS IN SPANISH?';
+  qWord.textContent=askStoE?q.word:q.def;
+  qWord.style.fontSize=(!askStoE&&q.def.length>80)?'0.9rem':'';
+  document.getElementById('quiz-cat').textContent=q.category;
+
+  const pool=filteredVocab.length>=4?filteredVocab:allVocab;
+  const opts=shuffle([q,...shuffle(pool.filter(v=>v.word!==q.word)).slice(0,3)]);
+  const container=document.getElementById('quiz-options');
+  container.innerHTML='';
+  opts.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-option';
+    btn.textContent=askStoE?opt.def:opt.word;
+    const correct=opt.word===q.word;
+    const correctText=askStoE?q.def:q.word;
+    btn.onclick=()=>checkAnswer(btn,correct,correctText,q);
+    container.appendChild(btn);
+  });
+  document.getElementById('q-num').textContent=quizIndex+1;
+}
+
+function checkAnswer(btn,isCorrect,correctText,q){
+  if(answered) return;
+  answered=true;
+  document.querySelectorAll('.quiz-option').forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===correctText) b.classList.add('correct');
+  });
+  const fb=document.getElementById('quiz-feedback');
+  if(isCorrect){
+    score++;document.getElementById('score-display').textContent=score;
+    btn.classList.add('correct');
+    document.getElementById('fb-icon').textContent='✅';
+    document.getElementById('fb-main').textContent='Correct!';
+    document.getElementById('fb-hint').textContent=q.hint;
+    fb.className='quiz-feedback show correct-fb';
+  } else {
+    btn.classList.add('wrong');
+    document.getElementById('fb-icon').textContent='❌';
+    document.getElementById('fb-main').textContent='Not quite — the correct answer is highlighted.';
+    document.getElementById('fb-hint').textContent=q.hint;
+    fb.className='quiz-feedback show wrong-fb';
+  }
+  document.getElementById('quiz-next-btn').classList.add('show');
+}
+
+function nextQuestion(){quizIndex++;if(quizIndex>=quizOrder.length)showResults();else showQuestion();}
+
+function showResults(){
+  document.getElementById('quiz-q-box').style.display='none';
+  document.getElementById('quiz-options').style.display='none';
+  document.getElementById('quiz-feedback').classList.remove('show');
+  document.getElementById('quiz-next-btn').classList.remove('show');
+  const total=quizOrder.length;
+  const pct=Math.round((score/total)*100);
+  const c=2*Math.PI*55;
+  document.getElementById('ring-fg').style.strokeDasharray=c;
+  setTimeout(()=>{document.getElementById('ring-fg').style.strokeDashoffset=c-(c*(pct/100));},80);
+  document.getElementById('final-score').textContent=score;
+  document.getElementById('ring-denom').textContent='/'+total;
+  let msg,sub;
+  if(pct===100){msg="🎉 Perfect Score!";sub="You nailed every single word. Go ace that test!";}
+  else if(pct>=80){msg="🌟 Almost There!";sub="Almost perfect — review the ones you missed and you're ready.";}
+  else if(pct>=60){msg="📚 Good Progress!";sub="Check the study sheet for weak spots, then try again.";}
+  else{msg="💪 Keep Going!";sub="Flip through flashcards first, then come back to the quiz.";}
+  document.getElementById('results-msg').textContent=msg;
+  document.getElementById('results-sub').textContent=sub;
+  document.getElementById('results-screen').classList.add('show');
+}
+
+function restartQuiz(){
+  const c=2*Math.PI*55;
+  document.getElementById('ring-fg').style.strokeDashoffset=c;
+  document.getElementById('quiz-q-box').style.display='';
+  document.getElementById('quiz-options').style.display='';
+  startQuiz();
+}
+
+/* ── STUDY SHEET ── */
+function buildSheet(){
+  const container=document.getElementById('sheet-mode');
+  container.innerHTML='';
+  const cats=activeCategory==='All'?[...new Set(allVocab.map(v=>v.category))]:[activeCategory];
+  cats.forEach(cat=>{
+    const items=allVocab.filter(v=>v.category===cat);
+    const sec=document.createElement('div');
+    sec.className='sheet-section';
+    sec.innerHTML=`<div class="sheet-sec-title">${cat}</div>`;
+    items.forEach(item=>{
+      const row=document.createElement('div');
+      row.className='sheet-row';
+      row.innerHTML=`<div class="sheet-term">${item.word}</div><div class="sheet-def">${item.def}</div>`;
+      sec.appendChild(row);
+    });
+    container.appendChild(sec);
+  });
+}
+
+/* ── MODE SWITCH ── */
+function switchMode(mode){
+  currentMode=mode;
+  ['flashcard','quiz','sheet'].forEach(m=>{
+    document.getElementById(m+'-mode').style.display=m===mode?'flex':'none';
+    document.getElementById('tab-'+m).classList.toggle('active',m===mode);
+  });
+  if(mode==='quiz') startQuiz();
+  if(mode==='sheet') buildSheet();
+}
+
+buildFilters();
+updateCard();
+</script>
+</body>
+</html>
